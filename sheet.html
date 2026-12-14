@@ -88,6 +88,8 @@ body.exam .step.shortcut{display:none}
 .ph-h{font-family:var(--head);font-weight:700;font-size:1.02rem;margin:6px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ph-note{font-weight:400;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
 .ph-src{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--accent-ink);cursor:pointer;border:1px solid var(--border-2);border-radius:8px;padding:2px 8px}
+.o2link{display:block;width:100%;text-align:left;margin:2px 0 18px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:13px 16px;font-family:var(--mono);font-size:.85rem;color:var(--accent-ink);cursor:pointer;font-weight:700}
+.o2link:hover{border-color:var(--accent);background:var(--bg)}
 h1{font-family:var(--head);font-weight:700;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.05;margin:10px 0 0;text-wrap:balance}
 .lede{color:var(--muted);max-width:66ch;margin:10px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 0}
@@ -1858,6 +1860,7 @@ function viewHome(){
   const cards=DATA.classes.map(c=>`<button class="card" style="--pc:var(--c-${c.pc})" data-nav="/${c.id}"><div class="cn">${esc(c.name)}</div><div class="cds">${esc(c.intro.split('.')[0])}.</div><div class="cnum"><span class="tag ok">${c.challenges.length} verified</span></div></button>`).join('');
   return `<div class="view"><div class="prompt"><span class="pr">cybershells:~$</span> wifichallenge --batch 1 (00–17)</div><h1>WiFiChallenge Lab 2.0 — 00–17</h1><p class="lede">All 18 challenges verified in-lab. Commands &amp; flags copied verbatim from <b>verify-log.md</b>. Every radio challenge opens with the RESET block; the Variables panel lists every {{VAR}} on the page and rewrites all commands live.</p>
     <div class="protos"><div class="proto-h">▶ Pick your exam machine (choose a protocol → full step-by-step)</div><div class="pgrid">${PLAYS.map(p=>`<button class="pcard" style="--pc:var(--c-${p.pc})" data-nav="/proto/${p.id}"><b>${esc(p.name)}</b><span>${esc(p.blurb.split('.')[0])}.</span></button>`).join('')}</div></div>
+    <button class="o2link" data-nav="/oswp2">📄 Open my OSWP cheatsheet &nbsp;→&nbsp; <span style="color:var(--muted);font-weight:400">mahdiesta@cybershells.com:~#</span></button>
     <div class="proto-h" style="margin-top:6px">… or browse the lab by challenge number</div><div class="cards">${cards}</div>
     <div class="dmap"><h2>Which attack? (decision map)</h2><ul>
       <li><b>WPA / WPA2</b> → check <code>wash</code> first → WPS unlocked? pixie-dust → else PIN brute → else capture the 4-way (deauth) → crack (precompute/rules if slow).</li>
